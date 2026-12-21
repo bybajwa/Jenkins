@@ -4,7 +4,7 @@ FROM nginxinc/nginx-unprivileged:stable-alpine
 # Copy website file with root ownership
 COPY --chown=0:0 index.html /usr/share/nginx/html/index.html
 
-# Prevent non-root users from modifying the file
+# Set secure read-only permissions
 RUN chmod 644 /usr/share/nginx/html/index.html
 
 # Expose non-privileged port

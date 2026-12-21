@@ -1,13 +1,11 @@
-FROM nginx:stable-alpine
-
-# Remove default website
-RUN rm -rf /usr/share/nginx/html/*
+# Use non-root Nginx image
+FROM nginxinc/nginx-unprivileged:stable-alpine
 
 # Copy website file
-COPY index.html /usr/share/nginx/html/index.html
+COPY --chown=nginx:nginx index.html /usr/share/nginx/html/index.html
 
-# Expose port 80
-EXPOSE 80
+# Expose non-privileged port
+EXPOSE 8080
 
 # Start Nginx
 CMD ["nginx", "-g", "daemon off;"]
